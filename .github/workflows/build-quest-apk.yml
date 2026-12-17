@@ -1,0 +1,47 @@
+name: Build Forest Tag Quest APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Forest Tag
+        uses: actions/checkout@v4
+
+      - name: Build Meta Quest Android APK with Bubblewrap
+        env:
+          KEYSTORE_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}-ForestTagTest
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/workspace" \
+            -w /workspace \
+            -e KEYSTORE_PASSWORD="$KEYSTORE_PASSWORD" \
+            -e BUBBLEWRAP_KEYSTORE_PASSWORD="$KEYSTORE_PASSWORD" \
+            -e BUBBLEWRAP_KEY_PASSWORD="$KEYSTORE_PASSWORD" \
+            ghcr.io/googlechromelabs/bubblewrap:latest \
+            bash -lc '
+              set -euo pipefail
+              keytool -genkeypair -v \
+                -keystore android-keystore.jks \
+                -storepass "$KEYSTORE_PASSWORD" \
+                -keypass "$KEYSTORE_PASSWORD" \
+                -alias foresttag \
+                -keyalg RSA -keysize 2048 -validity 10000 \
+                -dname "CN=Forest Tag, OU=Development, O=Forest Tag, C=US"
+              bubblewrap update --skipVersionUpgrade --manifest=twa-manifest.json
+              bubblewrap build --skipPwaValidation --manifest=twa-manifest.json
+              test -s app-release-signed.apk
+            '
+
+      - name: Upload test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: forest-tag-quest-test-apk
+          path: app-release-signed.apk
+          if-no-files-found: error
+          retention-days: 14

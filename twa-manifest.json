@@ -20,7 +20,7 @@
   "minSdkVersion": 24,
   "enableNotifications": false,
   "enableSiteSettingsShortcut": false,
-  "fallbackType": "customtabs",
+  "fallbackType": "webview",
   "signingKey": {
     "path": "android-keystore.jks",
     "alias": "foresttag"

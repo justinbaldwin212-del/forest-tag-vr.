@@ -34,10 +34,11 @@ jobs:
                 -keyalg RSA -keysize 2048 -validity 10000 \
                 -dname "CN=Forest Tag, OU=Development, O=Forest Tag, C=US"
               bubblewrap update --skipVersionUpgrade --manifest=twa-manifest.json
-              SDKMANAGER="$(find /root/.bubblewrap/android_sdk -type f -name sdkmanager | head -n 1)"
+              SDK_ROOT=/root/.bubblewrap/android_sdk
+              SDKMANAGER="$(find "$SDK_ROOT" -type f -name sdkmanager | head -n 1)"
               test -n "$SDKMANAGER"
-              yes | "$SDKMANAGER" --licenses >/dev/null
-              "$SDKMANAGER" "build-tools;35.0.0" "platforms;android-36"
+              yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null
+              "$SDKMANAGER" --sdk_root="$SDK_ROOT" "build-tools;35.0.0" "platforms;android-36"
               bubblewrap build --skipPwaValidation --manifest=twa-manifest.json
               test -s app-release-signed.apk
             '

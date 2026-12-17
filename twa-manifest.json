@@ -1,0 +1,28 @@
+{
+  "host": "https://justinbaldwin212-del.github.io",
+  "startUrl": "/forest-tag-vr./",
+  "name": "Forest Tag VR",
+  "launcherName": "Forest Tag",
+  "packageId": "com.foresttag.vr",
+  "appVersionCode": 1,
+  "appVersionName": "1.0.0",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "themeColor": "#102b22",
+  "backgroundColor": "#102b22",
+  "navigationColor": "#102b22",
+  "navigationColorDark": "#102b22",
+  "iconUrl": "https://justinbaldwin212-del.github.io/forest-tag-vr./icons/forest-tag.svg",
+  "splashScreenFadeOutDuration": 300,
+  "isMetaQuest": true,
+  "webManifestUrl": "https://justinbaldwin212-del.github.io/forest-tag-vr./manifest.webmanifest",
+  "fullScopeUrl": "https://justinbaldwin212-del.github.io/forest-tag-vr./",
+  "minSdkVersion": 24,
+  "enableNotifications": false,
+  "enableSiteSettingsShortcut": false,
+  "fallbackType": "customtabs",
+  "signingKey": {
+    "path": "android-keystore.jks",
+    "alias": "foresttag"
+  }
+}

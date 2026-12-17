@@ -17,14 +17,14 @@ jobs:
         env:
           KEYSTORE_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}-ForestTagTest
         run: |
-          docker run --rm \
+          docker run --rm --entrypoint bash \
             -v "${{ github.workspace }}:/workspace" \
             -w /workspace \
             -e KEYSTORE_PASSWORD="$KEYSTORE_PASSWORD" \
             -e BUBBLEWRAP_KEYSTORE_PASSWORD="$KEYSTORE_PASSWORD" \
             -e BUBBLEWRAP_KEY_PASSWORD="$KEYSTORE_PASSWORD" \
             ghcr.io/googlechromelabs/bubblewrap:latest \
-            bash -lc '
+            -lc '
               set -euo pipefail
               keytool -genkeypair -v \
                 -keystore android-keystore.jks \

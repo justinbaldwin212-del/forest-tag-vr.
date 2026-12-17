@@ -25,7 +25,7 @@ jobs:
             -e BUBBLEWRAP_KEY_PASSWORD="$KEYSTORE_PASSWORD" \
             ghcr.io/googlechromelabs/bubblewrap:latest \
             -lc '
-              set -euo pipefail
+              set -eu
               keytool -genkeypair -v \
                 -keystore android-keystore.jks \
                 -storepass "$KEYSTORE_PASSWORD" \
@@ -35,7 +35,7 @@ jobs:
                 -dname "CN=Forest Tag, OU=Development, O=Forest Tag, C=US"
               bubblewrap update --skipVersionUpgrade --manifest=twa-manifest.json
               SDK_ROOT=/root/.bubblewrap/android_sdk
-              SDKMANAGER="$(find "$SDK_ROOT" -type f -name sdkmanager | head -n 1)"
+              SDKMANAGER="$(find "$SDK_ROOT" -type f -name sdkmanager -print -quit)"
               test -n "$SDKMANAGER"
               yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null
               "$SDKMANAGER" --sdk_root="$SDK_ROOT" "build-tools;35.0.0" "platforms;android-36"

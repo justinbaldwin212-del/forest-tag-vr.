@@ -1,0 +1,19 @@
+{
+  "name": "Forest Tag VR",
+  "short_name": "Forest Tag",
+  "id": "/forest-tag-vr./",
+  "start_url": "https://justinbaldwin212-del.github.io/forest-tag-vr./",
+  "scope": "https://justinbaldwin212-del.github.io/forest-tag-vr./",
+  "display": "standalone",
+  "background_color": "#102b22",
+  "theme_color": "#102b22",
+  "orientation": "landscape",
+  "icons": [
+    {
+      "src": "icons/forest-tag.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

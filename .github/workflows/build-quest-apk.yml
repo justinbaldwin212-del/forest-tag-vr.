@@ -2,6 +2,15 @@ name: Build Forest Tag Quest APK
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "manifest.webmanifest"
+      - "twa-manifest.json"
+      - "icons/**"
+      - ".github/workflows/build-quest-apk.yml"
 
 permissions:
   contents: read
@@ -12,7 +21,6 @@ jobs:
     steps:
       - name: Check out Forest Tag
         uses: actions/checkout@v4
-
       - name: Build Meta Quest Android APK with Bubblewrap
         env:
           KEYSTORE_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}-ForestTagTest
@@ -42,7 +50,6 @@ jobs:
               bubblewrap build --skipPwaValidation --manifest=twa-manifest.json
               test -s app-release-signed.apk
             '
-
       - name: Upload test APK
         uses: actions/upload-artifact@v4
         with:

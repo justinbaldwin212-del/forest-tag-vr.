@@ -12,7 +12,7 @@ window.TX={v:0,map:{},r:new Map(),seen:new Set(),
 for(const fn of['fillText','measureText']){const real=CanvasRenderingContext2D.prototype[fn];CanvasRenderingContext2D.prototype[fn]=function(s,...a){if(fn=='fillText')TX.note(String(s));return real.call(this,TX.t(s),...a)}}
 new MutationObserver(list=>{for(const m of list)if(m.type=='characterData')TX.node(m.target);else m.addedNodes.forEach(n=>TX.walk(n))}).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
 </script>
-<style id="winter-loading-style">#winter-splash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 35%,#245b49,#071b24 75%);color:#fff;text-align:center;font-family:system-ui;transition:opacity .9s ease}#winter-splash .winter-title{font-size:clamp(34px,7vw,68px);font-weight:900;letter-spacing:3px;text-shadow:0 4px 20px #06151b}#winter-splash .winter-sub{font-size:18px;color:#d9f4ff}#winter-splash .winter-lights{font-size:30px;letter-spacing:12px;color:#ffd56b}#winter-splash .winter-bar{width:min(280px,65vw);height:8px;border-radius:9px;background:#ffffff35;overflow:hidden}#winter-splash .winter-bar:after{content:"";display:block;height:100%;width:40%;background:#e9faff;border-radius:9px;animation:winterload 1.25s ease-in-out infinite alternate}@keyframes winterload{to{width:100%}}</style>
+
 <style>html,body{background:#143d2b}body{margin:0;overflow:hidden;font-family:system-ui}#t{position:fixed;left:12px;top:12px;background:#143d2b;color:#ffe9a8;padding:12px;border-radius:10px;max-width:320px;font-size:14px}</style>
 <style id="unity-inspired-skin">
 :root{color-scheme:dark}
@@ -28,7 +28,7 @@ html,body{background:#18232c}
 .unity-hud .unity-mic{background:linear-gradient(#526b7d,#354b5b)!important;color:#fff!important;border:1px solid #8296a5!important}
 </style>
 </head><body>
-<div id="winter-splash"><div class="winter-lights">🔴 🟡 🟢 🔵</div><div class="winter-title">❄ FOREST TAG ❄</div><div class="winter-sub">A winter wonderland is loading...</div><div class="winter-bar"></div><div style="font-size:42px">🎄 ⛄ 🎁</div></div><script>setTimeout(()=>{const w=document.getElementById("winter-splash");if(w){w.style.opacity="0";setTimeout(()=>w.remove(),950)}},3200);</script>
+
 <script>function fail(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:9;background:#a11;color:#fff;padding:16px;font:18px system-ui';d.onclick=()=>d.remove();document.body.appendChild(d)}onerror=m=>fail('Game error: '+m);</script>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
